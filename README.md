@@ -1,6 +1,7 @@
-# 2026 跨境网络专线与代理客户端配置指南：Clash Verge Rev / Sing-box 实测与节点选型
+# 2027 跨境网络专线与代理客户端配置指南（2026跨年实测）：Clash Verge Rev / Sing-box 节点选型
 
 ![Updated](https://img.shields.io/badge/Updated-2026--12-2563eb?style=flat-square)
+![2027](https://img.shields.io/badge/Edition-2027_Ready-0284c7?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Active-16a34a?style=flat-square)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](./LICENSE)
 
@@ -40,7 +41,7 @@
 
 ## 主流协议与客户端内核对比
 
-2026 年主流桌面与移动端客户端已全面向 **Mihomo（原 Clash.Meta）** 与 **sing-box** 内核收敛，传统 Clash 原版内核因停止维护已不再推荐使用。
+2026 跨向 2027 年，主流桌面与移动端客户端已全面向 **Mihomo（原 Clash.Meta）** 与 **sing-box** 内核收敛，传统 Clash 原版内核因停止维护已不再推荐使用。针对移动宽带或校园网常见的 UDP QoS 限速与协议断流问题，可延伸查阅 [Hysteria2 断流、VLESS Reality 与 Trojan 选型及 UDP QoS 排错指南](https://mofaclashjichang.com/posts/2027-hysteria2-vless-trojan-udp-qos-guide/)。
 
 | 客户端 | 适用平台 | 核心内核 | 关键特性 | 推荐场景 |
 | --- | --- | --- | --- | --- |
@@ -149,6 +150,7 @@ tun:
    mtr -r -c 50 -n <entry_ip>
    ```
 4. **流媒体解锁与原生 IP 机制**：不同服务商对 DNS 落地与出口 ASN 的校验逻辑差异较大，原理可参考 [流媒体解锁与原生 IP 检测原理指南](https://mofaclashjichang.com/posts/2026-how-airport-nodes-unlock-netflix-disney-principle-guide/)。
+5. **AI IDE 与命令行终端代理排查**：如果浏览器已正常联网但终端（`curl` / `git` / Claude Code）或 Cursor 仍提示连接超时，通常是因为未开启 TUN 虚拟网卡或缺少环境变量注入，具体排错步骤见 [Cursor / Claude Code / AI IDE 终端代理与 Clash TUN 模式配置指南](https://mofaclashjichang.com/posts/2027-cursor-claude-code-proxy-tun-guide/)。
 
 ## 常见客户端报错排查速查表
 
@@ -202,13 +204,15 @@ tun:
 - [ ] **IP 纯净度与流媒体/AI 兼容性**：若用于 ChatGPT、Claude 或流媒体，需实测节点出口 IP 的 ASN 类型（机房 IP vs 住宅 ISP）及是否被目标平台拦截。
 - [ ] **内核与订阅格式兼容**：确认服务商原生提供 Mihomo（Clash.Meta）或 sing-box 格式订阅，避免使用老旧规则导致协议不支持或分流失效。
 - [ ] **冗余与容灾策略**：避免单点依赖，建议保留至少一套不同线路架构（如主力专线 + 按量备用）的订阅作为故障切换方案。
+- [ ] **低价超售成本核验**：警惕远低于合理带宽成本的“一元无限流量”或超低价年付套路，客观成本账单与稳定性风险分析可参考 [低价超售节点成本账单与稳定性分析](https://mofaclashjichang.com/posts/2026-why-one-yuan-airports-are-unreliable/)。
 
 ## 参考资料与延伸阅读
 
 更多完整的客户端图文配置、晚高峰实测数据与线路选型归档，可访问：
 
 - 主站归档与技术索引：[魔法 Clash 技术博客（首页）](https://mofaclashjichang.com/)
-- 线路实测与选型汇总：[2026 专线节点晚高峰测速报告与选型榜单](https://mofaclashjichang.com/airports/)
+- 线路实测与选型汇总：[2027 稳定高速 IPLC 专线选型总览（2026跨年复测）](https://mofaclashjichang.com/airports/)
+- 年度九大品牌横评：[2027 年高性价比魔法 Clash 机场推荐年度总榜](https://mofaclashjichang.com/posts/2027-best-clash-airports-ranking-and-review/)
 
 ## 免责声明
 
